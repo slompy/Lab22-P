@@ -156,6 +156,26 @@ else
     Console.WriteLine("Слово не найдено");
 }
 
+Console.WriteLine();
+Console.WriteLine("Самостоятельное задание 2");
+Console.Write("Введите вторую строку: ");
+string secondText = Console.ReadLine()!;
+
+HashSet<string> commonWords = FindCommonWords(text, secondText);
+if (commonWords.Count == 0)
+{
+    Console.WriteLine("Общих слов нет");
+}
+else
+{
+    Console.WriteLine("Общие слова:");
+    foreach (string word in commonWords)
+    {
+        Console.WriteLine(word);
+    }
+}
+
+
 void PrintFrequencies(Dictionary<string, int> frequencies)
 {
     if (frequencies.Count == 0)
@@ -192,3 +212,16 @@ int SumFrequencies(Dictionary<string, int> frequencies)
     return sum;
 }
 
+HashSet<string> FindCommonWords(string firstText, string secondText)
+{
+    string[] firstWords = firstText.ToLowerInvariant()
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    string[] secondWords = secondText.ToLowerInvariant()
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+    HashSet<string> result = new HashSet<string>(firstWords);
+    HashSet<string> secondSet = new HashSet<string>(secondWords);
+
+    result.IntersectWith(secondSet);
+    return result;
+}
